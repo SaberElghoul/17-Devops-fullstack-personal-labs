@@ -1,0 +1,6 @@
+profile: compose
+issuerUri: "https://keycloak.mycorp.com/realms/prod"
+resourceClientId: "spring-app"
+resources:
+  requests: { cpu: 200m, memory: 256Mi }
+  limits: { cpu: 1, memory: 1Gi }

@@ -1,0 +1,1 @@
+package lab.devops; import org.springframework.web.bind.annotation.*; import java.util.*; @RestController @RequestMapping("/api") public class HelloController { @GetMapping("/hello") public Map<String,Object> hello(){ return Map.of("message","Hello from Spring Boot","time", System.currentTimeMillis()); } }

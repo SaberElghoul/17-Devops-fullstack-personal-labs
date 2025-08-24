@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: dev
+resources:
+  - ../../infra/k8s/namespace.yaml
+  - deployment-backend.yaml
+  - service-backend.yaml
+  - deployment-frontend.yaml
+  - service-frontend.yaml
+  - ingress-frontend.yaml
+configMapGenerator:
+  - name: app-config
+    literals:
+      - KEYCLOAK_URL=http://localhost:8081
+      - KEYCLOAK_REALM=dev
+      - KEYCLOAK_CLIENT_ID=angular-app
+generatorOptions:
+  disableNameSuffixHash: true

@@ -1,0 +1,31 @@
+{
+  "realm": "dev",
+  "enabled": true,
+  "clients": [
+    {
+      "clientId": "angular-app",
+      "publicClient": true,
+      "redirectUris": [
+        "http://localhost:8080/*"
+      ]
+    },
+    {
+      "clientId": "spring-app",
+      "publicClient": false,
+      "secret": "CHANGEME",
+      "redirectUris": [
+        "http://localhost:8083/*"
+      ]
+    }
+  ],
+  "roles": {
+    "realm": [
+      {
+        "name": "user"
+      },
+      {
+        "name": "admin"
+      }
+    ]
+  }
+}

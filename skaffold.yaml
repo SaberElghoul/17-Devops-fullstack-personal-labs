@@ -1,0 +1,32 @@
+apiVersion: skaffold/v4beta11
+kind: Config
+metadata: { name: devops-fullstack-helm }
+build:
+  artifacts:
+    - image: devops-lab/backend
+      context: apps/backend-spring
+      docker:
+        dockerfile: Dockerfile
+    - image: devops-lab/frontend
+      context: apps/frontend-angular
+      docker:
+        dockerfile: Dockerfile
+manifests:
+  helm:
+    releases:
+      - name: backend
+        chartPath: helm/backend
+        namespace: dev
+        valuesFiles: [ helm/backend/values-dev.yaml ]
+      - name: frontend
+        chartPath: helm/frontend
+        namespace: dev
+        valuesFiles: [ helm/frontend/values-dev.yaml ]
+deploy:
+  helm: {}
+portForward:
+  - resourceType: service
+    namespace: dev
+    resourceName: frontend
+    port: 80
+    localPort: 8080
